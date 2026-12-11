@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "If a matrix dimension is zero, every matrix of that shape is equal and the added Lean case holds trivially.",
+      "clause": "matrix-domain",
+      "conclusion": "The same scope governs the residual limit, including independent row and column dimensions.",
+      "definitions": "Fin m and Fin n index the rows and columns of a rectangular complex matrix, and the complex submodule encodes a linear subspace.",
+      "dependencies": "The types come from Mathlib matrices over the complex field and their submodule structure.",
+      "hypotheses": "The subsequent predicates require the approximants to belong to this subspace while the target matrix is arbitrary in the ambient space.",
+      "nonvacuity": "The zero subspace is admissible at every shape, and nonzero complex subspaces are also included.",
+      "quantifiers": "Both dimensions, the complex subspace, the target, the strict spectral candidate and the real indexed family are universally quantified.",
+      "scope_and_credit": "The complex rectangular matrix space and its linear subspaces are exactly the domain of Ziętak’s Conjecture 1.1 on printed page 309.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty support gives the zero norm and padding the finite singular value list with zeros preserves its sum.",
+      "clause": "schatten-norm",
+      "conclusion": "The expression computes the Schatten norm used on both sides of the best approximation inequality.",
+      "definitions": "Lean raises each nonzero singular value to the given real power, adds these terms with multiplicities, and raises the entire sum to the reciprocal of the exponent.",
+      "dependencies": "The Mathlib singular value support is finite and the real power operation implements both powers in the formula.",
+      "hypotheses": "The restriction to exponents greater than one makes every zero singular value contribute zero.",
+      "nonvacuity": "The formula applies to full rank, rank deficient and zero residuals with the same domain.",
+      "quantifiers": "The local norm expression applies to each real exponent greater than one and every residual of the chosen shape.",
+      "scope_and_credit": "Equation 1.3 on printed page 308 defines the Schatten norm using the smaller dimension as the number of singular values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint exponent one is outside the hypothesis. Lower exponent values are arbitrary in the total Lean function.",
+      "clause": "schatten-minimization",
+      "conclusion": "The inequality places the minimizing residual on the less than or equal side for every admissible competitor.",
+      "definitions": "The best approximant at the current exponent belongs to the subspace and minimizes the norm of its residual.",
+      "dependencies": "This predicate uses the locally defined Schatten norm and matrix subtraction in the common ambient space.",
+      "hypotheses": "The target requires membership and the norm inequality at each eligible exponent.",
+      "nonvacuity": "A norm sublevel set in the closed finite dimensional subspace is compact, which gives attainment. Strict convexity on printed page 308 gives uniqueness at each allowed exponent.",
+      "quantifiers": "The minimizing inequality is required for every real exponent greater than one and every competitor in the fixed subspace.",
+      "scope_and_credit": "Equation 1.1 on printed page 308 gives the minimization, and Conjecture 1.1 on printed page 309 specializes the set to a complex linear subspace.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal finite vectors remain equal after padding with zeros, and padded zeros leave the first difference unchanged.",
+      "clause": "strict-spectral-minimization",
+      "conclusion": "The residual of the strict candidate is on the smaller or equal side of the lexicographic comparison.",
+      "definitions": "The lexicographic order compares the residual singular values in decreasing order by their first differing index.",
+      "dependencies": "Mathlib provides the singular values as an indexed sequence and the lexicographic order is applied in natural index order.",
+      "hypotheses": "Lean requires membership of the fixed candidate and lexicographic minimality of its residual against all competitors.",
+      "nonvacuity": "Printed page 309 cites existence and uniqueness for closed convex sets, including every finite dimensional linear subspace in the target.",
+      "quantifiers": "For each fixed strict candidate the inequality compares against every matrix in the same subspace.",
+      "scope_and_credit": "The definition on printed page 309 specifies lexicographic minimality of the residual singular values, citing Ziętak’s 1995 strict approximation work as reference 106.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Only the real exponent tail toward positive infinity matters. Coordinate convergence is equivalent to convergence of the finite matrix.",
+      "clause": "residual-limit",
+      "conclusion": "The positive conjecture says the residual obtained by subtracting the family tends to the residual obtained from the fixed strict approximant.",
+      "definitions": "The limit is convergence in the usual finite dimensional matrix topology to the fixed strict residual.",
+      "dependencies": "The real atTop filter and the matrix neighborhood filter express exactly this direction of convergence.",
+      "hypotheses": "The conjecture asserts convergence under both minimizing conditions. The Schatten condition holds for every finite real exponent greater than one, and this set contains a full atTop tail.",
+      "nonvacuity": "The fixed counterexample satisfies the antecedents and its separating last diagonal coordinate contradicts the stated limit.",
+      "quantifiers": "For each admissible subspace, target and pair of approximant choices, the conclusion concerns the entire real exponent tail.",
+      "scope_and_credit": "The positive residual limit is Ziętak’s Conjecture 1.1 on printed page 309. Reference 103 identifies her June 1992 report. The Trureturing theorem establishes the negation as a subsequent result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "87aa517b42c9e120baa6ca5252f50a6a37c1b45c44fd0ef9e59aa93759738d51",
+  "repository": "lean4human/L4H-20261211-000225-4A70-ZietakStrictSpectralApproximantConvergence",
+  "reviewer_operation": "site-review-YDqQRut4l806_bFrXDZtF6PBgXQoRSLU9Jnj4icgXk4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Printed pages 308 and 309 of Ziętak’s article give the matrix domain, both minimum conditions and the full residual limit of Conjecture 1.1. The frozen manuscript and Lean excerpts preserve the direction and all quantifiers. The finite support and common zero padding conventions preserve the sum and comparison in the relevant exponent range. Page 309 and reference 103 on page 346 attribute the conjecture to Ziętak’s June 1992 report. The 2017 paper is the cited restatement. The recorded low dimensional theorem is a special case, and the fixed Trureturing theorem proves the negation of the universal conjecture.",
+  "source_digest": "1271802e5e58d2b16092c67354e1a010c8ab1e0d6bd2874205010515bd2d7062",
+  "target_id": "proposition"
+}

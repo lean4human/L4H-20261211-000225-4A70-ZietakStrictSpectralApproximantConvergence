@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every complex linear subspace $\\mathcal M\\subseteq\\mathbb C^{m\\times n}$ and every $A\\in\\mathbb C^{m\\times n}$, let $B_p\\in\\mathcal M$ be a Schatten $p$-norm best approximant to $A$ for each real $p>1$, and let $B^{\\mathrm{st}}\\in\\mathcal M$ be a strict spectral approximant to $A$. Must the residual matrices converge as follows?",
+      "id": "matrix-domain",
+      "lean_fragment": "  ∀ (m n : ℕ)\n    (M : Submodule ℂ (Matrix (Fin m) (Fin n) ℂ))\n    (A Bst : Matrix (Fin m) (Fin n) ℂ)\n    (B : ℝ → Matrix (Fin m) (Fin n) ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $r=\\min(m,n)$ and let $\\sigma(R)=(\\sigma_1(R),\\ldots,\\sigma_r(R))$ be the singular values of $R$ in nonincreasing order. For real $p>1$, the Schatten norm is\n$$\nc_p(R)=\\left(\\sum_{j=1}^{r}\\sigma_j(R)^p\\right)^{1/p}.\n$$",
+      "id": "schatten-norm",
+      "lean_fragment": "    let schattenNorm (p : ℝ) (R : Matrix (Fin m) (Fin n) ℂ) : ℝ :=\n      (∑ i ∈ (Matrix.toEuclideanLin R).singularValues.support,\n        ((Matrix.toEuclideanLin R).singularValues i) ^ p) ^ (1 / p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The approximant $B_p$ satisfies $c_p(A-B_p)\\le c_p(A-X)$ for every $X\\in\\mathcal M$.",
+      "id": "schatten-minimization",
+      "lean_fragment": "    (∀ (p : ℝ), 1 < p → B p ∈ M ∧ ∀ X ∈ M,\n      schattenNorm p (A - B p) ≤ schattenNorm p (A - X)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The strict spectral approximant $B^{\\mathrm{st}}$ satisfies $\\sigma(A-B^{\\mathrm{st}})\\le_{\\mathrm{lex}}\\sigma(A-X)$ for every $X\\in\\mathcal M$.",
+      "id": "strict-spectral-minimization",
+      "lean_fragment": "    (Bst ∈ M ∧ ∀ X ∈ M,\n      toLex (fun k => (Matrix.toEuclideanLin (A - Bst)).singularValues k) ≤\n      toLex (fun k => (Matrix.toEuclideanLin (A - X)).singularValues k)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must the residual matrices converge as follows?\n\n$$\n\\lim_{p\\to+\\infty}(A-B_p)=A-B^{\\mathrm{st}}.\n$$",
+      "id": "residual-limit",
+      "lean_fragment": "Filter.Tendsto (fun p => A - B p) Filter.atTop (nhds (A - Bst))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1e1d904f8633ccdd60928d27181c479efade00ef",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target identifies the complex matrix subspace, the real exponent, the two minimization conditions and residual convergence in the ordinary finite dimensional matrix topology.",
+      "credit": "Krystyna Ziętak stated the conjecture in her June 1992 report and restated it as Conjecture 1.1 in her 2017 article. Priyanka Grover and Krishna Kumar Gupta proved the case in which the smaller matrix dimension is at most two. Trureturing supplied a counterexample with three rows and three columns over the complex numbers.",
+      "motivation": "As the real exponent increases, the Schatten norms approach the spectral norm. Ziętak asked whether the best approximation residuals also converge to the residual with the lexicographically smallest ordered singular values.",
+      "statement": "For every complex linear subspace $\\mathcal M\\subseteq\\mathbb C^{m\\times n}$ and every $A\\in\\mathbb C^{m\\times n}$, let $B_p\\in\\mathcal M$ be a Schatten $p$-norm best approximant to $A$ for each real $p>1$, and let $B^{\\mathrm{st}}\\in\\mathcal M$ be a strict spectral approximant to $A$. Must the residual matrices converge as follows?\n\n$$\n\\lim_{p\\to+\\infty}(A-B_p)=A-B^{\\mathrm{st}}.\n$$",
+      "title": "Ziętak’s conjecture on convergence to the strict spectral approximant"
+    },
+    "zh": {
+      "contribution": "Lean 命题明确给出复矩阵线性子空间和实指数的范围，写出两种最小化条件，并要求残差矩阵在通常的有限维矩阵拓扑中收敛。",
+      "credit": "Krystyna Ziętak 在 1992 年 6 月的报告中提出这项猜想，并在 2017 年论文中作为猜想 1.1 重述。Priyanka Grover 与 Krishna Kumar Gupta 证明了较小矩阵维数至多为二的情形。Trureturing 给出了三阶复矩阵反例。",
+      "motivation": "实指数增大时，Schatten 范数趋于谱范数。Ziętak 问的是，以这些范数求得的最佳逼近残差，是否收敛到降序奇异值向量按字典序最小的残差。",
+      "statement": "任取复线性子空间 $\\mathcal M\\subseteq\\mathbb C^{m\\times n}$ 和矩阵 $A\\in\\mathbb C^{m\\times n}$。对每个实数 $p>1$，设 $B_p\\in\\mathcal M$ 是 $A$ 在 Schatten $p$ 范数下的最佳逼近元，并设 $B^{\\mathrm{st}}\\in\\mathcal M$ 是 $A$ 的严格谱逼近元。残差矩阵是否总满足下列极限？\n\n$$\n\\lim_{p\\to+\\infty}(A-B_p)=A-B^{\\mathrm{st}}.\n$$",
+      "title": "Ziętak 的严格谱逼近收敛猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-000225-4A70-ZietakStrictSpectralApproximantConvergence",
+  "review_scope": {
+    "boundary_cases": "With a zero matrix dimension the matrix space is a singleton and convergence is immediate. With positive dimensions and a rank deficient residual, the discarded zero terms in the norm sum contribute zero. The values of the approximating family for exponents at most one are immaterial to the limit.",
+    "correspondence": {
+      "conclusion": "The residuals of the exponent dependent minimizers tend to the residual of the fixed strict spectral approximant as the exponent tends to positive infinity.",
+      "correspondence": "The Lean statement uses a complex submodule, a finite sum over nonzero singular values, lexicographic comparison of zero padded singular value sequences, and convergence along the real filter atTop.",
+      "definitions": "Equation 1.1 on printed page 308 defines best approximation by minimizing the residual norm. Equation 1.3 gives the Schatten norm using decreasing singular values. Printed page 309 defines strict spectral approximation by lexicographic minimization of those singular values for residuals.",
+      "hypotheses": "The target quantifies over a complex linear subspace of rectangular matrices, an arbitrary matrix to approximate, a strict spectral approximant in the subspace, and a minimizing family indexed by real exponents greater than one.",
+      "reviewer": "site-review-YDqQRut4l806_bFrXDZtF6PBgXQoRSLU9Jnj4icgXk4",
+      "scope": "The target registers the full positive statement of Ziętak’s Conjecture 1.1. The fixed Trureturing theorem proves its negation. The comparison and characterization questions in Section 10 have separate source coordinates.",
+      "source_statement": "Printed page 309 of Krystyna Ziętak’s 2017 article restates Conjecture 1.1 and attributes it to her June 1992 report cited as reference 103 on printed page 346. The conjecture asserts convergence of the Schatten minimizing residuals to the strict spectral residual."
+    },
+    "dependencies": "The frozen target uses Mathlib matrix, submodule, singular value and filter definitions. The separate solution adapter imports the pinned Trureturing refutation.",
+    "domains": "Both matrix dimensions vary independently. The entries and submodule scalars are complex. The optimizing family takes a real exponent, with its minimizing property imposed for exponents strictly greater than one.",
+    "nonvacuity": "The subspace contains zero and is closed in finite dimension. Compact norm sublevel sets give attained Schatten minima. Printed page 309 cites existence and uniqueness of strict spectral approximants.",
+    "preparer": "site-publication-1e1d904f8633ccdd60928d27181c479efade00ef",
+    "reviewer": "site-review-YDqQRut4l806_bFrXDZtF6PBgXQoRSLU9Jnj4icgXk4",
+    "source_sha256": "1271802e5e58d2b16092c67354e1a010c8ab1e0d6bd2874205010515bd2d7062",
+    "target_digest": "05fcb841a8925336e28aff967ac38289452f7351f98ec63aa451128b2d41939a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Krystyna Ziętak"
+    ],
+    "locator": "Conjecture 1.1, page 309. The norm minimization is introduced in equation 1.1 on page 308, and the strict spectral approximant is defined on page 309.",
+    "path": "README.md",
+    "prior_credit": "Krystyna Ziętak reported the conjecture in 1992, as recalled in her 2017 article. Priyanka Grover and Krishna Kumar Gupta proved convergence when the smaller matrix dimension is at most two. Trureturing gives a counterexample with three-by-three complex matrices.",
+    "revision": "1e1d904f8633ccdd60928d27181c479efade00ef",
+    "sha256": "1271802e5e58d2b16092c67354e1a010c8ab1e0d6bd2874205010515bd2d7062"
+  },
+  "source_digest": "1271802e5e58d2b16092c67354e1a010c8ab1e0d6bd2874205010515bd2d7062",
+  "sources": {
+    "README.md": {
+      "sha256": "1271802e5e58d2b16092c67354e1a010c8ab1e0d6bd2874205010515bd2d7062"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators InnerProductSpace\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m n : ℕ)\n    (M : Submodule ℂ (Matrix (Fin m) (Fin n) ℂ))\n    (A Bst : Matrix (Fin m) (Fin n) ℂ)\n    (B : ℝ → Matrix (Fin m) (Fin n) ℂ),\n    let schattenNorm (p : ℝ) (R : Matrix (Fin m) (Fin n) ℂ) : ℝ :=\n      (∑ i ∈ (Matrix.toEuclideanLin R).singularValues.support,\n        ((Matrix.toEuclideanLin R).singularValues i) ^ p) ^ (1 / p)\n    (Bst ∈ M ∧ ∀ X ∈ M,\n      toLex (fun k => (Matrix.toEuclideanLin (A - Bst)).singularValues k) ≤\n      toLex (fun k => (Matrix.toEuclideanLin (A - X)).singularValues k)) →\n    (∀ (p : ℝ), 1 < p → B p ∈ M ∧ ∀ X ∈ M,\n      schattenNorm p (A - B p) ≤ schattenNorm p (A - X)) →\n    Filter.Tendsto (fun p => A - B p) Filter.atTop (nhds (A - Bst))\n",
+    "state": "preparing",
+    "target_digest": "05fcb841a8925336e28aff967ac38289452f7351f98ec63aa451128b2d41939a"
+  },
+  "target_id": "proposition"
+}
