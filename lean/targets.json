@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-000225-4A70-ZietakStrictSpectralApproximantConvergence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every complex linear subspace $\\mathcal M\\subseteq\\mathbb C^{m\\times n}$ and every $A\\in\\mathbb C^{m\\times n}$, let $B_p\\in\\mathcal M$ be a Schatten $p$-norm best approximant to $A$ for each real $p>1$, and let $B^{\\mathrm{st}}\\in\\mathcal M$ be a strict spectral approximant to $A$. Must the residual matrices converge as follows?\n\n$$\n\\lim_{p\\to+\\infty}(A-B_p)=A-B^{\\mathrm{st}}.\n$$",
+          "title": "Ziętak’s conjecture on convergence to the strict spectral approximant",
+          "value": "The conjecture asks whether approximation in Schatten norms selects the residual whose ordered singular values are lexicographically minimal. Its resolution distinguishes convergence of the minimizing residuals from the singular-value criterion that defines strict spectral approximation."
+        },
+        "zh": {
+          "statement": "任取复线性子空间 $\\mathcal M\\subseteq\\mathbb C^{m\\times n}$ 和矩阵 $A\\in\\mathbb C^{m\\times n}$。对每个实数 $p>1$，设 $B_p\\in\\mathcal M$ 是 $A$ 在 Schatten $p$ 范数下的最佳逼近元，并设 $B^{\\mathrm{st}}\\in\\mathcal M$ 是 $A$ 的严格谱逼近元。残差矩阵是否总满足下列极限？\n\n$$\n\\lim_{p\\to+\\infty}(A-B_p)=A-B^{\\mathrm{st}}.\n$$",
+          "title": "Ziętak 的严格谱逼近收敛猜想",
+          "value": "该猜想检验 Schatten 范数下的最佳逼近是否会选出按奇异值字典序最小的残差。它把最佳逼近残差的收敛性质与定义严格谱逼近的奇异值判据联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Krystyna Ziętak"
+        ],
+        "locator": "Conjecture 1.1, page 309. The norm minimization is introduced in equation 1.1 on page 308, and the strict spectral approximant is defined on page 309.",
+        "path": "README.md",
+        "prior_credit": "Krystyna Ziętak posed the conjecture in 2017. Priyanka Grover and Krishna Kumar Gupta proved convergence when the smaller matrix dimension is at most two. Trureturing gives a counterexample with three-by-three complex matrices.",
+        "revision": "e9c1ea55845c500008d5cb31285aafc94c860dfb",
+        "sha256": "17d546659de1d6526013e15b66a63f4c976cde697479c77c30fce70bccc11261"
+      },
+      "state": "preparing",
+      "target_digest": "05fcb841a8925336e28aff967ac38289452f7351f98ec63aa451128b2d41939a"
+    }
+  }
 }
