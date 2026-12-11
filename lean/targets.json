@@ -30,9 +30,9 @@
         ],
         "locator": "Conjecture 1.1, page 309. The norm minimization is introduced in equation 1.1 on page 308, and the strict spectral approximant is defined on page 309.",
         "path": "README.md",
-        "prior_credit": "Krystyna Ziętak posed the conjecture in 2017. Priyanka Grover and Krishna Kumar Gupta proved convergence when the smaller matrix dimension is at most two. Trureturing gives a counterexample with three-by-three complex matrices.",
-        "revision": "e9c1ea55845c500008d5cb31285aafc94c860dfb",
-        "sha256": "17d546659de1d6526013e15b66a63f4c976cde697479c77c30fce70bccc11261"
+        "prior_credit": "Krystyna Ziętak reported the conjecture in 1992, as recalled in her 2017 article. Priyanka Grover and Krishna Kumar Gupta proved convergence when the smaller matrix dimension is at most two. Trureturing gives a counterexample with three-by-three complex matrices.",
+        "revision": "1e1d904f8633ccdd60928d27181c479efade00ef",
+        "sha256": "1271802e5e58d2b16092c67354e1a010c8ab1e0d6bd2874205010515bd2d7062"
       },
       "state": "preparing",
       "target_digest": "05fcb841a8925336e28aff967ac38289452f7351f98ec63aa451128b2d41939a"
